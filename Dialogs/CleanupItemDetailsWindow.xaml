@@ -1,0 +1,68 @@
+<Window x:Class="DiskButler.Cleaner.Dialogs.CleanupItemDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="清理项详情"
+        Width="580"
+        MaxHeight="680"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource OfficeBackground}"
+        ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource CleanerHeaderBrush}" Padding="24,20">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="56" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Border Width="44" Height="44" Background="#32FFFFFF" CornerRadius="22">
+                    <TextBlock Text="{Binding Item.IconGlyph}" FontSize="16" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Item.Name}" Foreground="White" FontSize="19" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Item.CategoryText}" Foreground="#DFFFF5" FontSize="12" Margin="0,3,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding Item.SizeText}" Foreground="White" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" MaxHeight="470" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20">
+                <TextBlock Text="这是什么" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Item.Description}" Margin="0,6,0,0" Foreground="{StaticResource OfficeMutedText}" TextWrapping="Wrap" />
+
+                <TextBlock Text="清理后的影响" FontWeight="SemiBold" Margin="0,18,0,0" />
+                <Border Margin="0,7,0,0" Padding="12" Background="#ECF8F4" BorderBrush="#B7E7D8" BorderThickness="1" CornerRadius="3">
+                    <TextBlock Text="{Binding Item.Impact}" Foreground="#087D60" TextWrapping="Wrap" />
+                </Border>
+
+                <TextBlock Text="实际清理位置" FontWeight="SemiBold" Margin="0,18,0,8" />
+                <ItemsControl ItemsSource="{Binding Item.Paths}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,0,0,7" Background="White" BorderBrush="{StaticResource OfficeLine}" BorderThickness="1" CornerRadius="3">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="76" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Path}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource OfficeMutedText}" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Tag="{Binding Path}" Click="OpenPath_Click" Style="{StaticResource OfficeFlatButton}" Padding="4" ToolTip="在资源管理器中打开">
+                                        <TextBlock Text="›" FontSize="18" FontWeight="Bold" Foreground="{StaticResource OfficeAccent}" />
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="只删除以上目录里的内容，目录本身保留；符号链接、目录联接和正在使用的文件会跳过。" Foreground="{StaticResource OfficeMutedText}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource OfficeLine}" BorderThickness="0,1,0,0" Padding="16">
+            <Button Content="知道了" Width="100" HorizontalAlignment="Right" Style="{StaticResource OfficePrimaryButton}" IsDefault="True" IsCancel="True" />
+        </Border>
+    </Grid>
+</Window>

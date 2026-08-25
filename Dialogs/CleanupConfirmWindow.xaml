@@ -1,0 +1,87 @@
+<Window x:Class="DiskButler.Cleaner.Dialogs.CleanupConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="确认清理"
+        Width="560"
+        MaxHeight="680"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource OfficeBackground}"
+        ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="White" BorderBrush="{StaticResource OfficeLine}" BorderThickness="0,0,0,1" Padding="24,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="38" Height="38" Background="#E5F1FB" CornerRadius="2" VerticalAlignment="Top">
+                    <TextBlock Text="净" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource OfficeBlue}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="确认清理已选择的项目？" FontSize="19" FontWeight="SemiBold" />
+                    <TextBlock Margin="0,5,0,0" Foreground="{StaticResource OfficeMutedText}">
+                        <Run Text="即将处理 " /><Run Text="{Binding ItemCount, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" 个项目，预计释放 " /><Run Text="{Binding TotalSizeText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource OfficeBlue}" />
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" MaxHeight="360" VerticalScrollBarVisibility="Auto" Padding="24,16">
+            <StackPanel>
+                <Border Padding="12" Margin="0,0,0,12" Background="#FFF4CE" BorderBrush="#E5C365" BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasCaution}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock TextWrapping="Wrap" Foreground="#7A4B00">
+                        <Run Text="其中有 " /><Run Text="{Binding CautionCount, Mode=OneWay}" FontWeight="Bold" /><Run Text=" 个谨慎项目，可能需要重新下载数据或重建缓存。请确认你了解这些影响。" />
+                    </TextBlock>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="✓" FontWeight="Bold" Foreground="{StaticResource OfficeSafe}" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Impact}" Margin="0,2,16,0" Foreground="{StaticResource OfficeMutedText}" FontSize="12" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold" Foreground="{StaticResource OfficeBlue}" VerticalAlignment="Top" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource OfficeMutedText}" TextWrapping="Wrap"
+                           Text="说明：普通清理会永久删除这些缓存内容，不会放入回收站；正在使用和受保护的文件会自动跳过。" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource OfficeLine}" BorderThickness="0,1,0,0" Padding="16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Width="92" Margin="0,0,8,0" Style="{StaticResource OfficeSecondaryButton}" IsCancel="True" />
+                <Button Content="确认清理" Width="112" Style="{StaticResource OfficePrimaryButton}" IsDefault="True" Click="Confirm_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

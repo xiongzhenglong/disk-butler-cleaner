@@ -1,61 +1,147 @@
-# C 盘安心清理（.NET 10 / WPF）
+# C Drive Safe Cleaner
 
-一个专注于 Windows C 盘安全清理的原生桌面应用。界面采用清理软件常见的顶部导航、扫描摘要、分组卡片和图标网格，并保留简洁的青绿色视觉风格。
+A native Windows C drive cleaner built with **.NET 10** and **WPF**. It uses an explainable path whitelist instead of broad filename guesses, shows every supported category before cleaning, and keeps higher-impact caches opt-in.
 
-## 当前功能
+The application runs entirely on the local computer. It does not upload scan results, file paths, or usage data.
 
-- 可解释白名单扫描：固定列出 42 类有明确扫描路径和清理后果的内容；
-- 四组结果：系统与软件残留、软件与浏览器缓存、开发工具缓存、大型下载缓存；
-- 安全勾选：只选择低影响项目；开发依赖、索引、模型和测试运行时必须手动勾选；
-- 完整清单：当前为 0 的分类显示“未发现”，不会从界面消失；
-- 路径透明：点击项目可查看说明、影响和实际目录；
-- 普通清理：执行前按规则 ID 重新生成白名单路径，并保留目录根节点；
-- 系统清理：独立入口、独立确认、UAC 授权后处理 `C:\Windows\Temp` 和 Windows 更新下载缓存；
-- 更新保护：检测到待重启更新时自动跳过更新下载缓存；
-- 重解析点保护：不跟随也不删除符号链接和目录联接；
-- 占用保护：正在使用或无权限的文件自动跳过并计数。
+## Highlights
 
-普通“一键清理”和 Windows 系统清理是两个隔离的操作，系统目录不会被普通清理按钮处理。
+- **42 explainable cleanup rules** with exact, reviewable target paths.
+- **Safe selection** for low-impact temporary files and rebuildable caches.
+- **Manual selection** for package stores, dependency caches, IDE indexes, models, and downloaded test runtimes.
+- **Per-item details** showing the description, expected impact, actual paths, and measured size.
+- **Granular controls** for browsers, NuGet, Gradle, Cargo, and GPU shader caches.
+- **Separate Windows cleanup** for `C:\Windows\Temp` and the Windows Update download cache.
+- **Portable self-contained build** that does not require a separate .NET installation.
 
-## 可解释白名单
+## Safety Model
 
-当前普通清理包含：
+The cleaner is intentionally conservative:
 
-1. 系统与软件残留：用户 Temp、崩溃报告、安装器临时文件、OneDrive 日志、用户诊断记录；
-2. 软件与浏览器缓存：Edge、Chrome、360、CentBrowser、夸克可分别勾选；VS Code、Discord、Slack、Steam、Epic、Adobe、Visual Studio、JetBrains，以及 DirectX/NVIDIA/AMD 着色器缓存；
-3. 开发工具缓存：npm、Yarn、pnpm、pip、uv、Maven、Composer、Go、Android；NuGet 按下载缓存/全局包/临时缓存拆分，Gradle 按依赖/Wrapper 拆分，Cargo 按 Registry/Git 拆分；
-4. 大型下载缓存：Hugging Face、ModelScope、PyTorch Hub、Playwright、Cypress。
+1. The UI submits rule IDs, not arbitrary paths.
+2. The backend resolves every rule again immediately before deletion.
+3. Normal cleanup accepts targets on the C drive only.
+4. Directory junctions, symbolic links, and other reparse points are never followed or deleted.
+5. Whitelist root directories are preserved; only their contents are removed.
+6. Locked, protected, or inaccessible files are skipped and reported.
+7. Windows system cleanup is isolated from the normal **Clean selected** action and requires UAC approval.
+8. The Windows Update cache is skipped when a pending restart is detected.
 
-不扫描普通下载目录、回收站、聊天记录、浏览器账号/密码/历史记录、项目源码或仅凭目录名称推测出的内容。模型与依赖只扫描工具约定的默认缓存位置，并作为谨慎项支持手动勾选。
+> **Important:** normal cleanup permanently deletes selected cache contents instead of moving them to the Recycle Bin. Review the selected items and their paths before confirming.
 
-## 构建与运行
+## Cleanup Categories
 
-环境要求：Windows 10/11、.NET SDK 10。
+### System and application leftovers
+
+- User temporary files
+- Crash dumps and Windows Error Reporting data
+- Installer temporary files
+- OneDrive diagnostic logs
+- User diagnostic records
+
+### Application and browser caches
+
+- Microsoft Edge, Google Chrome, 360 Browser, CentBrowser, and Quark Browser
+- Visual Studio Code, Visual Studio, and JetBrains IDEs
+- Discord, Slack, Steam, and Epic Games Launcher
+- Adobe media caches
+- DirectX, NVIDIA, and AMD shader caches
+
+Browser account data, passwords, history, bookmarks, downloads, and chat records are not included.
+
+### Development caches
+
+- npm, Yarn, pnpm, pip, and uv
+- NuGet HTTP download cache
+- NuGet global packages
+- NuGet temporary and plugin caches
+- Gradle dependencies and Gradle Wrapper distributions
+- Maven, Composer, Go, Cargo, and Android tool caches
+
+NuGet is deliberately split into separate choices:
+
+- **NuGet download cache** is a low-impact safe selection. Existing restored projects continue to work, while missing packages may be downloaded again later.
+- **NuGet global packages** is manual-only. Clearing it can recover substantial disk space, but projects must restore their required packages before the next build.
+
+### Large downloadable caches
+
+- Hugging Face Hub models
+- ModelScope Hub models
+- PyTorch Hub data
+- Playwright browsers
+- Cypress runtimes
+
+These items are never included in safe selection because they can be large and may be needed for offline use.
+
+## Download and Run
+
+1. Open the [latest release](https://github.com/xiongzhenglong/disk-butler-cleaner/releases/latest).
+2. Download `C-Drive-Safe-Cleaner-v1.0.0-win-x64.zip`.
+3. Extract the ZIP file to a normal writable folder.
+4. Run `DiskButler.Cleaner.exe`.
+5. Wait for the local scan to complete.
+6. Use **Safe selection**, or manually select individual categories.
+7. Click an item to review its paths and impact.
+8. Click **Clean selected**, review the confirmation dialog, and confirm only when satisfied.
+
+The portable package targets **Windows 10/11 x64** and includes the required .NET desktop runtime.
+
+The current build is unsigned. Windows may identify it as coming from an unknown publisher. A trusted code-signing certificate is recommended for broad distribution.
+
+## Windows System Cleanup
+
+The system cleanup section is separate from normal cleanup. It can process:
+
+- `C:\Windows\Temp`
+- `C:\Windows\SoftwareDistribution\Download`
+
+The action requests administrator privileges only when the user explicitly opens and confirms system cleanup. If Windows reports a pending restart, the update download cache is not removed.
+
+## Build from Source
+
+Requirements:
+
+- Windows 10 or Windows 11
+- .NET 10 SDK
+
+Build and run:
 
 ```powershell
-dotnet build
-dotnet run
+dotnet build DiskButler.Cleaner.slnx
+dotnet run --project DiskButler.Cleaner.csproj
 ```
 
-Release 构建：
+Create a self-contained Windows x64 single-file build:
 
 ```powershell
-dotnet build -c Release
+dotnet publish DiskButler.Cleaner.csproj `
+  -c Release `
+  -r win-x64 `
+  --self-contained true `
+  -p:PublishSingleFile=true `
+  -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true
 ```
 
-## 代码结构
+## Project Structure
 
-- `Services/CleanupRuleCatalog.cs`：42 类普通清理白名单；
-- `Services/CleanupService.cs`：扫描、默认选择与普通清理；
-- `Services/SafeFileSystem.cs`：不跟随链接的目录计量和容错删除；
-- `Services/SystemCleanupService.cs`：系统级分析、UAC 子进程和更新服务保护；
-- `ViewModels/MainViewModel.cs`：窗口状态与命令；
-- `ViewModels/CleanupGroupViewModel.cs`：分组选择和统计；
-- `Themes/Office2019.xaml`：颜色令牌与控件样式；
-- `MainWindow.xaml`：顶部导航、扫描摘要和分组图标网格。
+- `Services/CleanupRuleCatalog.cs` — the 42-rule cleanup whitelist.
+- `Services/CleanupService.cs` — scanning, safe defaults, validation, and normal cleanup.
+- `Services/SafeFileSystem.cs` — reparse-point protection, size measurement, and tolerant deletion.
+- `Services/SystemCleanupService.cs` — UAC worker, system cleanup, and Windows Update protection.
+- `ViewModels/MainViewModel.cs` — application state and commands.
+- `ViewModels/CleanupGroupViewModel.cs` — grouped selection and summary state.
+- `MainWindow.xaml` — the main WPF interface.
+- `Themes/Office2019.xaml` — colors and control styles.
 
-## 安全原则
+## Limitations
 
-前端不会向清理后端传递任意待删路径。执行时，后端根据规则 ID 重新生成允许路径，并与扫描时展示的路径做交集；普通规则只允许 C 盘目标。系统清理再次验证两个系统目录的精确完整路径，并在更新服务操作中使用 `finally` 保证服务被重新启动。
+- Only default cache locations on the C drive are scanned.
+- Custom cache locations on other drives are intentionally ignored.
+- Files currently in use may remain after cleanup.
+- The project does not modify the registry, clear event logs, remove installed applications, or delete arbitrary “large files.”
+- Package, model, and runtime caches may require network access to restore after manual cleanup.
 
-普通文件清理是永久删除，不经过回收站，因此执行前会再次确认。安全勾选与手动勾选分开：可能要求重新下载或重新索引的内容不会被安全勾选。
+## Privacy
+
+All scanning and cleanup operations run locally. The application contains no analytics, advertising, account system, cloud synchronization, or telemetry upload.

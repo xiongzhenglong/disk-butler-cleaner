@@ -4,6 +4,22 @@ A native Windows C drive cleaner built with **.NET 10** and **WPF**. It uses an 
 
 The application runs entirely on the local computer. It does not upload scan results, file paths, or usage data.
 
+## Screenshots
+
+### Scan overview and safe selection
+
+![Scan overview showing safe selection and granular browser cache items](docs/images/overview.png)
+
+### Granular development-cache controls
+
+![Development cache section with separate NuGet, Gradle, Maven, and Go choices](docs/images/development-caches.png)
+
+### Isolated Windows system cleanup
+
+![Separate confirmation window for Windows Temp and Windows Update download cache cleanup](docs/images/system-cleanup.png)
+
+The measured sizes in these screenshots come from one test computer and will vary by system. The interface is currently available in Simplified Chinese.
+
 ## Highlights
 
 - **42 explainable cleanup rules** with exact, reviewable target paths.

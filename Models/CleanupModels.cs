@@ -1,4 +1,5 @@
 using DiskButler.Cleaner.Infrastructure;
+using DiskButler.Cleaner.Services;
 
 namespace DiskButler.Cleaner.Models;
 
@@ -18,13 +19,19 @@ public enum CleanupRisk
 
 public sealed record CleanupRule(
     string Id,
-    string Name,
-    string Description,
-    string Impact,
+    string ChineseName,
+    string ChineseDescription,
+    string ChineseImpact,
     CleanupCategory Category,
     CleanupRisk Risk,
-    string IconGlyph,
-    Func<IReadOnlyList<string>> ResolveTargets);
+    string ChineseIconGlyph,
+    Func<IReadOnlyList<string>> ResolveTargets)
+{
+    public string Name => LocalizationService.GetRuleText(Id, RuleTextField.Name, ChineseName);
+    public string Description => LocalizationService.GetRuleText(Id, RuleTextField.Description, ChineseDescription);
+    public string Impact => LocalizationService.GetRuleText(Id, RuleTextField.Impact, ChineseImpact);
+    public string IconGlyph => LocalizationService.GetRuleText(Id, RuleTextField.Icon, ChineseIconGlyph);
+}
 
 public sealed class CleanupItem : ObservableObject
 {
@@ -44,15 +51,17 @@ public sealed class CleanupItem : ObservableObject
     public CleanupCategory Category => Rule.Category;
     public CleanupRisk Risk => Rule.Risk;
     public string IconGlyph => Rule.IconGlyph;
-    public string SizeText => HasContent ? ByteSizeFormatter.Format(Size) : "未发现";
+    public string SizeText => HasContent ? ByteSizeFormatter.Format(Size) : LocalizationService.Get("Common_NotFound");
     public string CategoryText => Category switch
     {
-        CleanupCategory.Junk => "垃圾残留",
-        CleanupCategory.AppCache => "软件缓存",
-        CleanupCategory.DevelopmentCache => "开发缓存",
-        _ => "大型下载缓存"
+        CleanupCategory.Junk => LocalizationService.Get("Category_Junk"),
+        CleanupCategory.AppCache => LocalizationService.Get("Category_AppCache"),
+        CleanupCategory.DevelopmentCache => LocalizationService.Get("Category_DevelopmentCache"),
+        _ => LocalizationService.Get("Category_LargeCache")
     };
-    public string RiskText => Risk == CleanupRisk.Safe ? "安全" : "谨慎";
+    public string RiskText => Risk == CleanupRisk.Safe
+        ? LocalizationService.Get("Risk_Safe")
+        : LocalizationService.Get("Risk_Caution");
 
     public bool IsSelected
     {
@@ -69,7 +78,7 @@ public sealed class CleanupItem : ObservableObject
 
 public sealed record CleanupPathDetail(string Path, long Size)
 {
-    public string SizeText => Size > 0 ? ByteSizeFormatter.Format(Size) : "未发现";
+    public string SizeText => Size > 0 ? ByteSizeFormatter.Format(Size) : LocalizationService.Get("Common_NotFound");
 }
 
 public sealed record DriveSnapshot(long Total, long Free)

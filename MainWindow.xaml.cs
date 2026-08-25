@@ -84,16 +84,43 @@ public partial class MainWindow : Window
     private void Help_Click(object sender, RoutedEventArgs e) =>
         MessageBox.Show(
             this,
-            "程序会列出所有已知分类：安全项目可一键勾选，需要重新下载或重建索引的项目只支持手动勾选。点击任一分类可查看扫描路径和清理影响。",
-            "使用帮助",
+            LocalizationService.Get("Help_Text"),
+            LocalizationService.Get("Help_Title"),
             MessageBoxButton.OK,
             MessageBoxImage.Information);
 
     private void Safety_Click(object sender, RoutedEventArgs e) =>
         MessageBox.Show(
             this,
-            "安全边界：\n\n1. 前端只提交规则 ID，实际路径由后端重新解析。\n2. 只允许 C 盘上的白名单目录。\n3. 跳过符号链接、目录联接和正在使用的文件。\n4. 普通清理保留白名单根目录本身。\n5. 安全勾选只包含低影响项目。\n6. 需要重新下载、重新索引的项目必须手动勾选。\n7. 系统清理只处理 Windows\\Temp 和更新下载缓存。",
-            "白名单安全说明",
+            LocalizationService.Get("Safety_Text").Replace("\\n", "\n", StringComparison.Ordinal),
+            LocalizationService.Get("Safety_Title"),
             MessageBoxButton.OK,
             MessageBoxImage.Information);
+
+    private void LanguageButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { ContextMenu: { } menu })
+        {
+            menu.PlacementTarget = (Button)sender;
+            menu.IsOpen = true;
+        }
+    }
+
+    private void LanguageOption_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: string mode } || mode == LocalizationService.CurrentMode)
+        {
+            return;
+        }
+
+        if (!LocalizationService.SaveMode(mode) || !LocalizationService.RestartApplication())
+        {
+            MessageBox.Show(
+                this,
+                LocalizationService.Get("Language_RestartFailed"),
+                LocalizationService.Get("Language_Title"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+    }
 }

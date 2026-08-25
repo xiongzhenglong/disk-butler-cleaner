@@ -1,5 +1,6 @@
 using DiskButler.Cleaner.Infrastructure;
 using DiskButler.Cleaner.Models;
+using DiskButler.Cleaner.Services;
 using System.ComponentModel;
 
 namespace DiskButler.Cleaner.ViewModels;
@@ -46,7 +47,13 @@ public sealed class CleanupGroupViewModel : ObservableObject
     public int SelectedCount => Items.Count(item => item.IsSelected);
     public string TotalSizeText => ByteSizeFormatter.Format(TotalSize);
     public string SelectedSizeText => ByteSizeFormatter.Format(SelectedSize);
-    public string SummaryText => $"共 {ItemCount} 类 · 发现 {FoundCount} 类 {TotalSizeText} · 已选 {SelectedCount} 类 {SelectedSizeText}";
+    public string SummaryText => LocalizationService.Format(
+        "Group_SummaryFormat",
+        ItemCount,
+        FoundCount,
+        TotalSizeText,
+        SelectedCount,
+        SelectedSizeText);
 
     public bool IsExpanded
     {

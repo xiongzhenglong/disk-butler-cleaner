@@ -17,11 +17,11 @@ public sealed class MainViewModel : ObservableObject
     private bool _isBusy;
     private bool _isScanning;
     private string _busyText = string.Empty;
-    private string _statusText = "准备就绪";
+    private string _statusText = LocalizationService.Get("Status_Ready");
     private double _progressValue;
     private DriveSnapshot _drive = new(0, 0);
     private string _selectedFilter = "all";
-    private string _lastScanText = "尚未扫描";
+    private string _lastScanText = LocalizationService.Get("Status_NotScanned");
     private bool _hasResult;
     private string _resultTitle = string.Empty;
     private string _resultDetail = string.Empty;
@@ -108,7 +108,9 @@ public sealed class MainViewModel : ObservableObject
     public string DriveUsedText => ByteSizeFormatter.Format(Drive.Used);
     public double DriveUsedPercent => Drive.UsedPercent;
     public bool IsSpaceTight => Drive.IsSpaceTight;
-    public string DriveStatusText => Drive.IsSpaceTight ? "空间紧张，建议清理" : "空间状态良好";
+    public string DriveStatusText => Drive.IsSpaceTight
+        ? LocalizationService.Get("Status_DriveTight")
+        : LocalizationService.Get("Status_DriveGood");
 
     public string SelectedFilter
     {
@@ -175,22 +177,22 @@ public sealed class MainViewModel : ObservableObject
     }
 
     public string SystemCleanupSizeText => SystemAnalysis is null
-        ? "等待分析"
+        ? LocalizationService.Get("Status_WaitingAnalysis")
         : SystemAnalysis.TotalBytes == 0
-            ? "管理员权限下复核"
+            ? LocalizationService.Get("Status_AdminReview")
             : ByteSizeFormatter.Format(SystemAnalysis.TotalBytes);
 
     public string SystemTempSizeText => SystemAnalysis is null || SystemAnalysis.SystemTempBytes == 0
-        ? "授权后复核"
+        ? LocalizationService.Get("Status_ReviewAfterAuthorization")
         : ByteSizeFormatter.Format(SystemAnalysis.SystemTempBytes);
 
     public string UpdateCacheSizeText => SystemAnalysis is null || SystemAnalysis.UpdateCacheBytes == 0
-        ? "授权后复核"
+        ? LocalizationService.Get("Status_ReviewAfterAuthorization")
         : ByteSizeFormatter.Format(SystemAnalysis.UpdateCacheBytes);
 
     public string SystemCleanupStatusText => SystemAnalysis?.UpdatePending == true
-        ? "检测到待重启更新，将跳过更新缓存"
-        : "系统临时文件与 Windows 更新下载缓存";
+        ? LocalizationService.Get("Status_UpdatePending")
+        : LocalizationService.Get("System_Summary");
 
     public bool UpdatePending => SystemAnalysis?.UpdatePending == true;
 
@@ -202,16 +204,16 @@ public sealed class MainViewModel : ObservableObject
         IsBusy = true;
         IsScanning = true;
         ProgressValue = 0;
-        BusyText = "正在准备扫描…";
-        StatusText = "正在扫描 C 盘白名单位置";
+        BusyText = LocalizationService.Get("Status_PreparingScan");
+        StatusText = LocalizationService.Get("Status_ScanningWhitelist");
 
         try
         {
             var progress = new Progress<ScanProgress>(value =>
             {
                 ProgressValue = value.Percent;
-                BusyText = $"正在检查：{value.CurrentName}";
-                StatusText = $"扫描进度 {value.Completed}/{value.Total}";
+                BusyText = LocalizationService.Format("Status_CheckingFormat", value.CurrentName);
+                StatusText = LocalizationService.Format("Status_ScanProgressFormat", value.Completed, value.Total);
             });
 
             var cleanupTask = _cleanupService.ScanAsync(progress);
@@ -241,14 +243,14 @@ public sealed class MainViewModel : ObservableObject
             }
 
             ItemsView.Refresh();
-            LastScanText = $"扫描于 {DateTime.Now:HH:mm}";
-            StatusText = $"已扫描 {Items.Count} 类，{FoundItemCount} 类发现可清理内容";
+            LastScanText = LocalizationService.Format("Status_LastScanFormat", DateTime.Now.ToString("HH:mm"));
+            StatusText = LocalizationService.Format("Status_ScannedFormat", Items.Count, FoundItemCount);
             ProgressValue = 100;
             NotifyCollectionStates();
         }
         catch (Exception exception)
         {
-            StatusText = $"扫描失败：{exception.Message}";
+            StatusText = LocalizationService.Format("Status_ScanFailedFormat", exception.Message);
         }
         finally
         {
@@ -267,19 +269,19 @@ public sealed class MainViewModel : ObservableObject
         }
 
         IsBusy = true;
-        BusyText = "正在清理已确认的项目…";
-        StatusText = "清理进行中，请不要关闭程序";
+        BusyText = LocalizationService.Get("Status_CleaningSelected");
+        StatusText = LocalizationService.Get("Status_CleaningDoNotClose");
         ProgressValue = 15;
 
         try
         {
             var report = await _cleanupService.CleanAsync(selected);
             ProgressValue = 100;
-            ResultTitle = $"已释放 {ByteSizeFormatter.Format(report.TotalFreed)}";
+            ResultTitle = LocalizationService.Format("Result_FreedFormat", ByteSizeFormatter.Format(report.TotalFreed));
             var skipped = report.Results.Sum(result => result.Skipped);
             ResultDetail = skipped > 0
-                ? $"清理完成；{skipped} 个正在使用或受保护的文件已安全跳过。"
-                : "清理完成，所有选中项目均已处理。";
+                ? LocalizationService.Format("Result_CleanSkippedFormat", skipped)
+                : LocalizationService.Get("Result_CleanComplete");
             HasResult = true;
             StatusText = ResultDetail;
 
@@ -288,7 +290,7 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            StatusText = $"清理失败：{exception.Message}";
+            StatusText = LocalizationService.Format("Status_CleanFailedFormat", exception.Message);
             return null;
         }
         finally
@@ -301,8 +303,8 @@ public sealed class MainViewModel : ObservableObject
     public async Task<SystemCleanupReport> RunSystemCleanupAsync()
     {
         IsBusy = true;
-        BusyText = "等待管理员清理进程完成…";
-        StatusText = "正在清理系统临时文件";
+        BusyText = LocalizationService.Get("Status_WaitingElevated");
+        StatusText = LocalizationService.Get("Status_CleaningSystem");
         ProgressValue = 35;
 
         try
@@ -312,17 +314,17 @@ public sealed class MainViewModel : ObservableObject
             HasResult = true;
             if (report.Success)
             {
-                ResultTitle = $"系统清理释放 {ByteSizeFormatter.Format(report.Freed)}";
+                ResultTitle = LocalizationService.Format("Result_SystemFreedFormat", ByteSizeFormatter.Format(report.Freed));
                 ResultDetail = report.UpdateCacheSkipped
-                    ? "系统临时文件已清理；因为存在待重启更新，更新缓存已安全跳过。"
+                    ? LocalizationService.Get("Result_SystemUpdateSkipped")
                     : report.Skipped > 0
-                        ? $"系统清理完成；{report.Skipped} 个正在使用的项目已跳过。"
-                        : "系统临时文件和更新下载缓存已清理。";
+                        ? LocalizationService.Format("Result_SystemSkippedFormat", report.Skipped)
+                        : LocalizationService.Get("Result_SystemComplete");
             }
             else
             {
-                ResultTitle = "系统清理未执行";
-                ResultDetail = report.Error ?? "未知错误";
+                ResultTitle = LocalizationService.Get("Result_SystemNotRun");
+                ResultDetail = report.Error ?? LocalizationService.Get("Common_UnknownError");
             }
 
             StatusText = ResultDetail;
@@ -372,7 +374,7 @@ public sealed class MainViewModel : ObservableObject
         BuildGroups();
         Drive = scan.Drive;
         ItemsView.Refresh();
-        LastScanText = $"刷新于 {DateTime.Now:HH:mm}";
+        LastScanText = LocalizationService.Format("Status_RefreshedFormat", DateTime.Now.ToString("HH:mm"));
         NotifyCollectionStates();
     }
 
@@ -467,16 +469,16 @@ public sealed class MainViewModel : ObservableObject
         Groups.Clear();
 
         AddGroup(
-            "系统与软件残留", "临时文件、日志与诊断记录", "净",
+            LocalizationService.Get("Group_JunkTitle"), LocalizationService.Get("Group_JunkSubtitle"), LocalizationService.Get("Group_JunkIcon"),
             "#FF7A2F", "#FFF2EA", CleanupCategory.Junk);
         AddGroup(
-            "软件与浏览器缓存", "网页、界面、索引与图形缓存", "软",
+            LocalizationService.Get("Group_AppTitle"), LocalizationService.Get("Group_AppSubtitle"), LocalizationService.Get("Group_AppIcon"),
             "#20A8E8", "#EAF8FE", CleanupCategory.AppCache);
         AddGroup(
-            "开发工具缓存", "包管理器和构建工具的可下载内容", "开",
+            LocalizationService.Get("Group_DevTitle"), LocalizationService.Get("Group_DevSubtitle"), LocalizationService.Get("Group_DevIcon"),
             "#8764D8", "#F2EDFF", CleanupCategory.DevelopmentCache);
         AddGroup(
-            "大型下载缓存", "模型和测试运行时，仅支持手动勾选", "大",
+            LocalizationService.Get("Group_LargeTitle"), LocalizationService.Get("Group_LargeSubtitle"), LocalizationService.Get("Group_LargeIcon"),
             "#D98B16", "#FFF5DF", CleanupCategory.LargeCache);
 
         OnPropertyChanged(nameof(GroupCount));

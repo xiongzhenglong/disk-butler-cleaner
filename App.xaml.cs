@@ -9,6 +9,7 @@ public partial class App : Application
 {
     protected override async void OnStartup(StartupEventArgs e)
     {
+        LocalizationService.Initialize(e.Args);
         base.OnStartup(e);
 
         var workerIndex = Array.FindIndex(e.Args, argument =>

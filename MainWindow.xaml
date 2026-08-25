@@ -4,8 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:loc="clr-namespace:DiskButler.Cleaner.Infrastructure"
+        xmlns:services="clr-namespace:DiskButler.Cleaner.Services"
         mc:Ignorable="d"
-        Title="C 盘安心清理"
+        Title="{loc:Loc App_WindowTitle}"
         Width="1120"
         Height="780"
         MinWidth="920"
@@ -33,9 +35,9 @@
             <Grid>
                 <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
                     <Ellipse Width="7" Height="7" Fill="#B9FFE9" Margin="0,0,7,0" />
-                    <TextBlock Text="可解释白名单" Foreground="#DFFFF5" FontSize="11" />
+                    <TextBlock Text="{loc:Loc App_WhitelistLabel}" Foreground="#DFFFF5" FontSize="11" />
                 </StackPanel>
-                <TextBlock Text="C 盘安心清理" Foreground="White" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Loc App_WindowTitle}" Foreground="White" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" shell:WindowChrome.IsHitTestVisibleInChrome="True">
                     <Button Content="—" Style="{StaticResource TitleBarButton}" Click="Minimize_Click" />
                     <Button x:Name="MaxRestoreButton" Content="□" Style="{StaticResource TitleBarButton}" Click="MaxRestore_Click" />
@@ -50,7 +52,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="248" />
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="205" />
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" Margin="22,0,0,0" VerticalAlignment="Center">
@@ -61,44 +63,60 @@
                         </Grid>
                     </Border>
                     <StackPanel>
-                        <TextBlock Text="C盘安心清理" Foreground="White" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Text="安全推荐，也支持手动选择" Foreground="#DFFFF5" FontSize="11" Margin="0,3,0,0" />
+                        <TextBlock Text="{loc:Loc App_ProductName}" Foreground="White" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:Loc App_Tagline}" Foreground="#DFFFF5" FontSize="11" Margin="0,3,0,0" />
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Tag="Selected" Style="{StaticResource TopNavButton}">
                         <StackPanel>
-                            <TextBlock Text="净" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
-                            <TextBlock Text="清理首页" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_HomeIcon}" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_Home}" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Command="{Binding ScanCommand}" Style="{StaticResource TopNavButton}">
                         <StackPanel>
-                            <TextBlock Text="扫" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
-                            <TextBlock Text="重新扫描" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_ScanIcon}" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_Rescan}" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource TopNavButton}" Click="SystemCleanButton_Click">
                         <StackPanel>
-                            <TextBlock Text="系" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
-                            <TextBlock Text="系统清理" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_SystemIcon}" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_SystemCleanup}" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource TopNavButton}" Click="Safety_Click">
                         <StackPanel>
-                            <TextBlock Text="安" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
-                            <TextBlock Text="安全说明" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_SafetyIcon}" FontSize="21" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+                            <TextBlock Text="{loc:Loc Nav_Safety}" Foreground="White" Margin="0,7,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
 
-                <Border Grid.Column="2" Width="112" Height="34" Background="#22FFFFFF" CornerRadius="17" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="●" Foreground="White" FontSize="9" Margin="0,0,7,0" />
-                        <TextBlock Text="本地运行" Foreground="White" FontSize="12" />
-                    </StackPanel>
-                </Border>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Width="112" Height="34" Background="#22FFFFFF" CornerRadius="17">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="●" Foreground="White" FontSize="9" Margin="0,0,7,0" />
+                            <TextBlock Text="{loc:Loc Nav_LocalOnly}" Foreground="White" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="LanguageButton"
+                            Width="42" Height="34" Margin="8,0,0,0"
+                            Content="{x:Static services:LocalizationService.LanguageButtonText}"
+                            ToolTip="{loc:Loc Language_Tooltip}"
+                            Foreground="White" Background="#22FFFFFF" BorderThickness="0"
+                            FontWeight="SemiBold" Click="LanguageButton_Click">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="{loc:Loc Language_FollowSystem}" Tag="system" Click="LanguageOption_Click" />
+                                <MenuItem Header="{loc:Loc Language_Chinese}" Tag="zh-CN" Click="LanguageOption_Click" />
+                                <MenuItem Header="{loc:Loc Language_English}" Tag="en-US" Click="LanguageOption_Click" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </StackPanel>
             </Grid>
         </Border>
 
@@ -111,20 +129,20 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Border Width="54" Height="54" Background="#E5F8F2" CornerRadius="27" VerticalAlignment="Center">
-                    <TextBlock Text="扫" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource OfficeAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:Loc Main_ScanIcon}" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource OfficeAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock FontSize="21">
-                        <Run Text="共发现 " /><Run Text="{Binding FoundSizeText, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" 可清理内容，已选中 " /><Run Text="{Binding SelectedSizeText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource OfficeAccent}" />
+                        <Run Text="{loc:Loc Main_FoundPrefix}" /><Run Text="{Binding FoundSizeText, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="{loc:Loc Main_CleanableSelected}" /><Run Text="{Binding SelectedSizeText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource OfficeAccent}" />
                     </TextBlock>
                     <TextBlock Margin="0,7,0,0" Foreground="{StaticResource OfficeMutedText}" FontSize="12">
-                        <Run Text="列出 " /><Run Text="{Binding ItemCount, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" 类  ·  " /><Run Text="{Binding FoundItemCount, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" 类发现内容  ·  " /><Run Text="{Binding DriveFreeText, Mode=OneWay}" /><Run Text=" 可用  ·  " /><Run Text="{Binding LastScanText, Mode=OneWay}" />
+                        <Run Text="{loc:Loc Main_ListedPrefix}" /><Run Text="{Binding ItemCount, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="{loc:Loc Main_Categories}" /><Run Text="{Binding FoundItemCount, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="{loc:Loc Main_CategoriesFound}" /><Run Text="{Binding DriveFreeText, Mode=OneWay}" /><Run Text="{loc:Loc Main_Available}" /><Run Text="{Binding LastScanText, Mode=OneWay}" />
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="安全勾选" Command="{Binding SelectSafeCommand}" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeAccent}" ToolTip="只勾选不会要求重新下载或重建索引的项目" />
-                    <Button Content="清空" Command="{Binding ClearSelectionCommand}" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeMutedText}" Margin="2,0,12,0" />
-                    <Button Content="一键清理" Width="128" Style="{StaticResource PillPrimaryButton}" IsEnabled="{Binding CanClean}" Click="CleanButton_Click" />
+                    <Button Content="{loc:Loc Action_SafeSelection}" Command="{Binding SelectSafeCommand}" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeAccent}" ToolTip="{loc:Loc Action_SafeSelectionTooltip}" />
+                    <Button Content="{loc:Loc Action_Clear}" Command="{Binding ClearSelectionCommand}" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeMutedText}" Margin="2,0,12,0" />
+                    <Button Content="{loc:Loc Action_CleanSelected}" MinWidth="128" Padding="22,0" Style="{StaticResource PillPrimaryButton}" IsEnabled="{Binding CanClean}" Click="CleanButton_Click" />
                 </StackPanel>
                 <ProgressBar Grid.ColumnSpan="3" Value="{Binding ProgressValue, Mode=OneWay}" Maximum="100" Height="3" VerticalAlignment="Bottom" Margin="-48,0">
                     <ProgressBar.Style>
@@ -145,7 +163,7 @@
                 <Border Margin="48,18,48,4" Padding="13,10" Background="#F0FAF7" BorderBrush="#C9EDE1" BorderThickness="1" CornerRadius="3">
                     <Grid>
                         <TextBlock Text="✓" Foreground="{StaticResource OfficeAccent}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
-                        <TextBlock Margin="26,0,0,0" Text="安全勾选只选择低影响项目；需要重新下载或重建索引的项目均保留为手动选择。" Foreground="#087D60" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Margin="26,0,0,0" Text="{loc:Loc Main_SafeSelectionInfo}" Foreground="#087D60" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
                     </Grid>
                 </Border>
 
@@ -205,7 +223,7 @@
                                                             </Style>
                                                         </Border.Style>
                                                     </Border>
-                                                    <Button Tag="{Binding}" Click="ItemDetails_Click" Style="{StaticResource OfficeFlatButton}" Padding="5" Background="Transparent" BorderThickness="0" ToolTip="点击查看清理路径与影响">
+                                                    <Button Tag="{Binding}" Click="ItemDetails_Click" Style="{StaticResource OfficeFlatButton}" Padding="5" Background="Transparent" BorderThickness="0" ToolTip="{loc:Loc Main_ItemDetailsTooltip}">
                                                         <StackPanel>
                                                             <Border Width="52" Height="52" Background="{Binding DataContext.SoftColor, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CornerRadius="26" HorizontalAlignment="Center">
                                                                 <TextBlock Text="{Binding IconGlyph}" FontSize="16" FontWeight="SemiBold" Foreground="{Binding DataContext.AccentColor, RelativeSource={RelativeSource AncestorType=ItemsControl}}" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -239,20 +257,20 @@
                         <Grid Height="54" Margin="48,0">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="28" /><ColumnDefinition Width="30" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBlock Text="!" FontWeight="Bold" Foreground="{StaticResource OfficeWarn}" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="1" Text="系" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource OfficeWarn}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc System_SectionIcon}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource OfficeWarn}" VerticalAlignment="Center" />
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Windows 系统清理" FontSize="14" FontWeight="SemiBold" />
-                                <TextBlock Text="精确系统目录，执行时需要管理员授权" Margin="12,1,0,0" FontSize="11" Foreground="{StaticResource OfficeMutedText}" />
+                                <TextBlock Text="{loc:Loc System_Title}" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:Loc System_Subtitle}" Margin="12,1,0,0" FontSize="11" Foreground="{StaticResource OfficeMutedText}" />
                             </StackPanel>
-                            <Button Grid.Column="3" Content="查看并清理…" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeWarn}" IsEnabled="{Binding CanRunSystemCleanup}" Click="SystemCleanButton_Click" />
+                            <Button Grid.Column="3" Content="{loc:Loc System_ViewAndClean}" Style="{StaticResource OfficeFlatButton}" Foreground="{StaticResource OfficeWarn}" IsEnabled="{Binding CanRunSystemCleanup}" Click="SystemCleanButton_Click" />
                         </Grid>
 
                         <StackPanel Orientation="Horizontal" Margin="66,4,44,20">
                             <Grid Width="132" Height="116" Margin="7,4">
                                 <Button Style="{StaticResource OfficeFlatButton}" Padding="5" Background="Transparent" BorderThickness="0" Click="SystemCleanButton_Click">
                                     <StackPanel>
-                                        <Border Width="52" Height="52" Background="#EAF8FE" CornerRadius="26"><TextBlock Text="临" FontSize="16" FontWeight="SemiBold" Foreground="#20A8E8" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
-                                        <TextBlock Text="系统临时文件" Margin="0,7,0,0" TextAlignment="Center" FontSize="12" />
+                                        <Border Width="52" Height="52" Background="#EAF8FE" CornerRadius="26"><TextBlock Text="{loc:Loc System_TempIcon}" FontSize="16" FontWeight="SemiBold" Foreground="#20A8E8" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                        <TextBlock Text="{loc:Loc System_TempTitle}" Margin="0,7,0,0" TextAlignment="Center" FontSize="12" />
                                         <Border Height="20" Margin="0,6,0,0" Background="#D1D3D4" CornerRadius="10" HorizontalAlignment="Center"><TextBlock Text="{Binding SystemTempSizeText}" Foreground="White" FontSize="10" Margin="10,0" VerticalAlignment="Center" /></Border>
                                     </StackPanel>
                                 </Button>
@@ -260,8 +278,8 @@
                             <Grid Width="132" Height="116" Margin="7,4">
                                 <Button Style="{StaticResource OfficeFlatButton}" Padding="5" Background="Transparent" BorderThickness="0" Click="SystemCleanButton_Click">
                                     <StackPanel>
-                                        <Border Width="52" Height="52" Background="#FFF2EA" CornerRadius="26"><TextBlock Text="更" FontSize="16" FontWeight="SemiBold" Foreground="#FF7A2F" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
-                                        <TextBlock Text="更新下载缓存" Margin="0,7,0,0" TextAlignment="Center" FontSize="12" />
+                                        <Border Width="52" Height="52" Background="#FFF2EA" CornerRadius="26"><TextBlock Text="{loc:Loc System_UpdateIcon}" FontSize="16" FontWeight="SemiBold" Foreground="#FF7A2F" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                        <TextBlock Text="{loc:Loc System_UpdateTitle}" Margin="0,7,0,0" TextAlignment="Center" FontSize="12" />
                                         <Border Height="20" Margin="0,6,0,0" Background="#D1D3D4" CornerRadius="10" HorizontalAlignment="Center"><TextBlock Text="{Binding UpdateCacheSizeText}" Foreground="White" FontSize="10" Margin="10,0" VerticalAlignment="Center" /></Border>
                                     </StackPanel>
                                 </Button>
@@ -269,7 +287,7 @@
                             <Border Margin="18,16,0,0" Padding="14,10" Background="#FFF8EE" BorderBrush="#F2D4A6" BorderThickness="1" CornerRadius="3" VerticalAlignment="Top">
                                 <StackPanel>
                                     <TextBlock Text="{Binding SystemCleanupStatusText}" Foreground="#8A5200" FontSize="12" />
-                                    <TextBlock Text="系统区不会加入普通“一键清理”，必须单独确认。" Foreground="{StaticResource OfficeMutedText}" FontSize="11" Margin="0,4,0,0" />
+                                    <TextBlock Text="{loc:Loc System_SeparateNotice}" Foreground="{StaticResource OfficeMutedText}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -295,7 +313,7 @@
                     <Ellipse Width="6" Height="6" Fill="{StaticResource OfficeAccent}" Margin="0,0,7,0" />
                     <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource OfficeMutedText}" FontSize="10" />
                 </StackPanel>
-                <TextBlock Text=".NET 10 · 本地白名单引擎" Foreground="{StaticResource OfficeMutedText}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Loc Footer_StatusFormat}" Foreground="{StaticResource OfficeMutedText}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center" />
             </Grid>
         </Border>
     </Grid>

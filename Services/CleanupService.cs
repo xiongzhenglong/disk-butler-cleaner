@@ -58,7 +58,7 @@ public sealed class CleanupService(CleanupRuleCatalog catalog)
             });
         }
 
-        progress?.Report(new ScanProgress(rules.Count, rules.Count, "扫描完成"));
+        progress?.Report(new ScanProgress(rules.Count, rules.Count, LocalizationService.Get("Scan_Completed")));
         return new CleanupScanResult(
             scanned
                 .OrderBy(item => item.Category)
@@ -79,7 +79,12 @@ public sealed class CleanupService(CleanupRuleCatalog catalog)
             cancellationToken.ThrowIfCancellationRequested();
             if (!rules.TryGetValue(item.Id, out var rule))
             {
-                results.Add(new CleanupItemResult(item.Id, item.Name, 0, 0, "条目不在后端白名单中，已拒绝。"));
+                results.Add(new CleanupItemResult(
+                    item.Id,
+                    item.Name,
+                    0,
+                    0,
+                    LocalizationService.Get("Error_RuleRejected")));
                 continue;
             }
 
@@ -92,7 +97,7 @@ public sealed class CleanupService(CleanupRuleCatalog catalog)
             {
                 if (!currentAllowed.Contains(detail.Path))
                 {
-                    error = "扫描结果已变化，部分路径为安全起见没有清理。";
+                    error = LocalizationService.Get("Error_ScanChanged");
                     skipped++;
                     continue;
                 }

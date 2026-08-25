@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="App_WindowTitle" xml:space="preserve"><value>C 盘安心清理</value></data>
+  <data name="App_WhitelistLabel" xml:space="preserve"><value>可解释白名单</value></data>
+  <data name="App_ProductName" xml:space="preserve"><value>C盘安心清理</value></data>
+  <data name="App_Tagline" xml:space="preserve"><value>安全推荐，也支持手动选择</value></data>
+  <data name="Nav_HomeIcon" xml:space="preserve"><value>净</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>清理首页</value></data>
+  <data name="Nav_ScanIcon" xml:space="preserve"><value>扫</value></data>
+  <data name="Nav_Rescan" xml:space="preserve"><value>重新扫描</value></data>
+  <data name="Nav_SystemIcon" xml:space="preserve"><value>系</value></data>
+  <data name="Nav_SystemCleanup" xml:space="preserve"><value>系统清理</value></data>
+  <data name="Nav_SafetyIcon" xml:space="preserve"><value>安</value></data>
+  <data name="Nav_Safety" xml:space="preserve"><value>安全说明</value></data>
+  <data name="Nav_LocalOnly" xml:space="preserve"><value>本地运行</value></data>
+  <data name="Language_Tooltip" xml:space="preserve"><value>切换语言</value></data>
+  <data name="Language_FollowSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Language_Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Language_Title" xml:space="preserve"><value>语言</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>语言设置已保存，但程序无法自动重启。请重新打开程序以应用更改。</value></data>
+  <data name="Main_ScanIcon" xml:space="preserve"><value>扫</value></data>
+  <data name="Main_FoundPrefix" xml:space="preserve"><value>共发现 </value></data>
+  <data name="Main_CleanableSelected" xml:space="preserve"><value> 可清理内容，已选中 </value></data>
+  <data name="Main_ListedPrefix" xml:space="preserve"><value>列出 </value></data>
+  <data name="Main_Categories" xml:space="preserve"><value> 类 · </value></data>
+  <data name="Main_CategoriesFound" xml:space="preserve"><value> 类发现内容 · </value></data>
+  <data name="Main_Available" xml:space="preserve"><value> 可用 · </value></data>
+  <data name="Action_SafeSelection" xml:space="preserve"><value>安全勾选</value></data>
+  <data name="Action_SafeSelectionTooltip" xml:space="preserve"><value>只勾选不会要求重新下载或重建索引的项目</value></data>
+  <data name="Action_Clear" xml:space="preserve"><value>清空</value></data>
+  <data name="Action_CleanSelected" xml:space="preserve"><value>一键清理</value></data>
+  <data name="Main_SafeSelectionInfo" xml:space="preserve"><value>安全勾选只选择低影响项目；需要重新下载或重建索引的项目均保留为手动选择。</value></data>
+  <data name="Main_ItemDetailsTooltip" xml:space="preserve"><value>点击查看清理路径与影响</value></data>
+  <data name="System_SectionIcon" xml:space="preserve"><value>系</value></data>
+  <data name="System_Title" xml:space="preserve"><value>Windows 系统清理</value></data>
+  <data name="System_Subtitle" xml:space="preserve"><value>精确系统目录，执行时需要管理员授权</value></data>
+  <data name="System_ViewAndClean" xml:space="preserve"><value>查看并清理…</value></data>
+  <data name="System_TempIcon" xml:space="preserve"><value>临</value></data>
+  <data name="System_TempTitle" xml:space="preserve"><value>系统临时文件</value></data>
+  <data name="System_UpdateIcon" xml:space="preserve"><value>更</value></data>
+  <data name="System_UpdateTitle" xml:space="preserve"><value>更新下载缓存</value></data>
+  <data name="System_Summary" xml:space="preserve"><value>系统临时文件与 Windows 更新下载缓存</value></data>
+  <data name="System_SeparateNotice" xml:space="preserve"><value>系统区不会加入普通“一键清理”，必须单独确认。</value></data>
+  <data name="Footer_StatusFormat" xml:space="preserve"><value>.NET 10 · 本地白名单引擎</value></data>
+  <data name="Common_NotFound" xml:space="preserve"><value>未发现</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_UnknownError" xml:space="preserve"><value>未知错误</value></data>
+  <data name="Category_Junk" xml:space="preserve"><value>垃圾残留</value></data>
+  <data name="Category_AppCache" xml:space="preserve"><value>软件缓存</value></data>
+  <data name="Category_DevelopmentCache" xml:space="preserve"><value>开发缓存</value></data>
+  <data name="Category_LargeCache" xml:space="preserve"><value>大型下载缓存</value></data>
+  <data name="Risk_Safe" xml:space="preserve"><value>安全</value></data>
+  <data name="Risk_Caution" xml:space="preserve"><value>谨慎</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>准备就绪</value></data>
+  <data name="Status_NotScanned" xml:space="preserve"><value>尚未扫描</value></data>
+  <data name="Status_DriveTight" xml:space="preserve"><value>空间紧张，建议清理</value></data>
+  <data name="Status_DriveGood" xml:space="preserve"><value>空间状态良好</value></data>
+  <data name="Status_WaitingAnalysis" xml:space="preserve"><value>等待分析</value></data>
+  <data name="Status_AdminReview" xml:space="preserve"><value>管理员权限下复核</value></data>
+  <data name="Status_ReviewAfterAuthorization" xml:space="preserve"><value>授权后复核</value></data>
+  <data name="Status_UpdatePending" xml:space="preserve"><value>检测到待重启更新，将跳过更新缓存</value></data>
+  <data name="Status_PreparingScan" xml:space="preserve"><value>正在准备扫描…</value></data>
+  <data name="Status_ScanningWhitelist" xml:space="preserve"><value>正在扫描 C 盘白名单位置</value></data>
+  <data name="Status_CheckingFormat" xml:space="preserve"><value>正在检查：{0}</value></data>
+  <data name="Status_ScanProgressFormat" xml:space="preserve"><value>扫描进度 {0}/{1}</value></data>
+  <data name="Status_LastScanFormat" xml:space="preserve"><value>扫描于 {0}</value></data>
+  <data name="Status_ScannedFormat" xml:space="preserve"><value>已扫描 {0} 类，{1} 类发现可清理内容</value></data>
+  <data name="Status_ScanFailedFormat" xml:space="preserve"><value>扫描失败：{0}</value></data>
+  <data name="Status_CleaningSelected" xml:space="preserve"><value>正在清理已确认的项目…</value></data>
+  <data name="Status_CleaningDoNotClose" xml:space="preserve"><value>清理进行中，请不要关闭程序</value></data>
+  <data name="Result_FreedFormat" xml:space="preserve"><value>已释放 {0}</value></data>
+  <data name="Result_CleanSkippedFormat" xml:space="preserve"><value>清理完成；{0} 个正在使用或受保护的文件已安全跳过。</value></data>
+  <data name="Result_CleanComplete" xml:space="preserve"><value>清理完成，所有选中项目均已处理。</value></data>
+  <data name="Status_CleanFailedFormat" xml:space="preserve"><value>清理失败：{0}</value></data>
+  <data name="Status_WaitingElevated" xml:space="preserve"><value>等待管理员清理进程完成…</value></data>
+  <data name="Status_CleaningSystem" xml:space="preserve"><value>正在清理系统临时文件</value></data>
+  <data name="Result_SystemFreedFormat" xml:space="preserve"><value>系统清理释放 {0}</value></data>
+  <data name="Result_SystemUpdateSkipped" xml:space="preserve"><value>系统临时文件已清理；因为存在待重启更新，更新缓存已安全跳过。</value></data>
+  <data name="Result_SystemSkippedFormat" xml:space="preserve"><value>系统清理完成；{0} 个正在使用的项目已跳过。</value></data>
+  <data name="Result_SystemComplete" xml:space="preserve"><value>系统临时文件和更新下载缓存已清理。</value></data>
+  <data name="Result_SystemNotRun" xml:space="preserve"><value>系统清理未执行</value></data>
+  <data name="Status_RefreshedFormat" xml:space="preserve"><value>刷新于 {0}</value></data>
+  <data name="Group_JunkTitle" xml:space="preserve"><value>系统与软件残留</value></data>
+  <data name="Group_JunkSubtitle" xml:space="preserve"><value>临时文件、日志与诊断记录</value></data>
+  <data name="Group_JunkIcon" xml:space="preserve"><value>净</value></data>
+  <data name="Group_AppTitle" xml:space="preserve"><value>软件与浏览器缓存</value></data>
+  <data name="Group_AppSubtitle" xml:space="preserve"><value>网页、界面、索引与图形缓存</value></data>
+  <data name="Group_AppIcon" xml:space="preserve"><value>软</value></data>
+  <data name="Group_DevTitle" xml:space="preserve"><value>开发工具缓存</value></data>
+  <data name="Group_DevSubtitle" xml:space="preserve"><value>包管理器和构建工具的可下载内容</value></data>
+  <data name="Group_DevIcon" xml:space="preserve"><value>开</value></data>
+  <data name="Group_LargeTitle" xml:space="preserve"><value>大型下载缓存</value></data>
+  <data name="Group_LargeSubtitle" xml:space="preserve"><value>模型和测试运行时，仅支持手动勾选</value></data>
+  <data name="Group_LargeIcon" xml:space="preserve"><value>大</value></data>
+  <data name="Group_SummaryFormat" xml:space="preserve"><value>共 {0} 类 · 发现 {1} 类 {2} · 已选 {3} 类 {4}</value></data>
+  <data name="Confirm_Title" xml:space="preserve"><value>确认清理</value></data>
+  <data name="Confirm_Icon" xml:space="preserve"><value>净</value></data>
+  <data name="Confirm_Question" xml:space="preserve"><value>确认清理已选择的项目？</value></data>
+  <data name="Confirm_AboutToProcess" xml:space="preserve"><value>即将处理 </value></data>
+  <data name="Confirm_ItemsRelease" xml:space="preserve"><value> 个项目，预计释放 </value></data>
+  <data name="Confirm_CautionPrefix" xml:space="preserve"><value>其中有 </value></data>
+  <data name="Confirm_CautionSuffix" xml:space="preserve"><value> 个谨慎项目，可能需要重新下载数据或重建缓存。请确认你了解这些影响。</value></data>
+  <data name="Confirm_PermanentNotice" xml:space="preserve"><value>说明：普通清理会永久删除这些缓存内容，不会放入回收站；正在使用和受保护的文件会自动跳过。</value></data>
+  <data name="Confirm_Action" xml:space="preserve"><value>确认清理</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>清理项详情</value></data>
+  <data name="Details_WhatIsThis" xml:space="preserve"><value>这是什么</value></data>
+  <data name="Details_Impact" xml:space="preserve"><value>清理后的影响</value></data>
+  <data name="Details_Paths" xml:space="preserve"><value>实际清理位置</value></data>
+  <data name="Details_OpenPath" xml:space="preserve"><value>在资源管理器中打开</value></data>
+  <data name="Details_PathNotice" xml:space="preserve"><value>只删除以上目录里的内容，目录本身保留；符号链接、目录联接和正在使用的文件会跳过。</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>知道了</value></data>
+  <data name="SystemDialog_Title" xml:space="preserve"><value>系统文件清理</value></data>
+  <data name="SystemDialog_Icon" xml:space="preserve"><value>系</value></data>
+  <data name="SystemDialog_Subtitle" xml:space="preserve"><value>将请求一次 Windows 管理员授权</value></data>
+  <data name="SystemDialog_TempDescription" xml:space="preserve"><value>C:\Windows\Temp 中可删除的内容</value></data>
+  <data name="SystemDialog_UpdatePath" xml:space="preserve"><value>C:\Windows\SoftwareDistribution\Download 中的已下载更新包</value></data>
+  <data name="SystemDialog_UpdatePending" xml:space="preserve"><value>检测到待重启更新，本次会跳过这个目录。</value></data>
+  <data name="SystemDialog_SafetyNotice" xml:space="preserve"><value>安全边界：只删除上述两个精确目录里的内容，保留目录本身；检测到待重启更新时会自动跳过更新缓存。</value></data>
+  <data name="SystemDialog_Continue" xml:space="preserve"><value>继续并授权</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>使用帮助</value></data>
+  <data name="Help_Text" xml:space="preserve"><value>程序会列出所有已知分类：安全项目可一键勾选，需要重新下载或重建索引的项目只支持手动勾选。点击任一分类可查看扫描路径和清理影响。</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>白名单安全说明</value></data>
+  <data name="Safety_Text" xml:space="preserve"><value>安全边界：\n\n1. 前端只提交规则 ID，实际路径由后端重新解析。\n2. 只允许 C 盘上的白名单目录。\n3. 跳过符号链接、目录联接和正在使用的文件。\n4. 普通清理保留白名单根目录本身。\n5. 安全勾选只包含低影响项目。\n6. 需要重新下载、重新索引的项目必须手动勾选。\n7. 系统清理只处理 Windows\Temp 和更新下载缓存。</value></data>
+  <data name="Scan_Completed" xml:space="preserve"><value>扫描完成</value></data>
+  <data name="Error_RuleRejected" xml:space="preserve"><value>条目不在后端白名单中，已拒绝。</value></data>
+  <data name="Error_ScanChanged" xml:space="preserve"><value>扫描结果已变化，部分路径为安全起见没有清理。</value></data>
+  <data name="Error_ExecutableMissing" xml:space="preserve"><value>无法定位当前程序，不能启动管理员清理进程。</value></data>
+  <data name="Error_UacCancelled" xml:space="preserve"><value>已取消系统授权，没有执行任何系统级清理。</value></data>
+  <data name="Error_ElevatedStartFailed" xml:space="preserve"><value>管理员清理进程未能启动。</value></data>
+  <data name="Error_ElevatedNoResultFormat" xml:space="preserve"><value>管理员清理进程没有返回结果（退出码 {0}）。</value></data>
+  <data name="Error_ResultReadFailed" xml:space="preserve"><value>无法读取系统清理结果。</value></data>
+  <data name="Error_SystemCleanupFailedFormat" xml:space="preserve"><value>系统清理失败：{0}</value></data>
+  <data name="Error_SystemTempValidation" xml:space="preserve"><value>系统临时目录校验失败，已拒绝清理。</value></data>
+  <data name="Error_UpdateValidation" xml:space="preserve"><value>Windows 更新缓存目录校验失败，已拒绝清理。</value></data>
+</root>

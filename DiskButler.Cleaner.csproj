@@ -8,6 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>DiskButler.Cleaner</AssemblyName>
     <RootNamespace>DiskButler.Cleaner</RootNamespace>
+    <Version>1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="App_WindowTitle" xml:space="preserve"><value>C Drive Safe Cleaner</value></data>
+  <data name="App_WhitelistLabel" xml:space="preserve"><value>Explainable whitelist</value></data>
+  <data name="App_ProductName" xml:space="preserve"><value>C Drive Safe Cleaner</value></data>
+  <data name="App_Tagline" xml:space="preserve"><value>Safe defaults, manual control</value></data>
+  <data name="Nav_HomeIcon" xml:space="preserve"><value>C</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Cleaner</value></data>
+  <data name="Nav_ScanIcon" xml:space="preserve"><value>↻</value></data>
+  <data name="Nav_Rescan" xml:space="preserve"><value>Rescan</value></data>
+  <data name="Nav_SystemIcon" xml:space="preserve"><value>W</value></data>
+  <data name="Nav_SystemCleanup" xml:space="preserve"><value>System cleanup</value></data>
+  <data name="Nav_SafetyIcon" xml:space="preserve"><value>i</value></data>
+  <data name="Nav_Safety" xml:space="preserve"><value>Safety</value></data>
+  <data name="Nav_LocalOnly" xml:space="preserve"><value>Local only</value></data>
+  <data name="Language_Tooltip" xml:space="preserve"><value>Change language</value></data>
+  <data name="Language_FollowSystem" xml:space="preserve"><value>Follow system</value></data>
+  <data name="Language_Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Language_Title" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>The language setting was saved, but the application could not restart automatically. Reopen it to apply the change.</value></data>
+  <data name="Main_ScanIcon" xml:space="preserve"><value>↻</value></data>
+  <data name="Main_FoundPrefix" xml:space="preserve"><value>Found </value></data>
+  <data name="Main_CleanableSelected" xml:space="preserve"><value> cleanable, selected </value></data>
+  <data name="Main_ListedPrefix" xml:space="preserve"><value>Listed </value></data>
+  <data name="Main_Categories" xml:space="preserve"><value> categories · </value></data>
+  <data name="Main_CategoriesFound" xml:space="preserve"><value> with content · </value></data>
+  <data name="Main_Available" xml:space="preserve"><value> available · </value></data>
+  <data name="Action_SafeSelection" xml:space="preserve"><value>Safe selection</value></data>
+  <data name="Action_SafeSelectionTooltip" xml:space="preserve"><value>Select only items that do not require downloads or index rebuilding</value></data>
+  <data name="Action_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Action_CleanSelected" xml:space="preserve"><value>Clean selected</value></data>
+  <data name="Main_SafeSelectionInfo" xml:space="preserve"><value>Safe selection includes low-impact items only. Downloads, indexes, models, and dependency stores remain manual choices.</value></data>
+  <data name="Main_ItemDetailsTooltip" xml:space="preserve"><value>Review cleanup paths and impact</value></data>
+  <data name="System_SectionIcon" xml:space="preserve"><value>W</value></data>
+  <data name="System_Title" xml:space="preserve"><value>Windows system cleanup</value></data>
+  <data name="System_Subtitle" xml:space="preserve"><value>Exact system folders; administrator approval is required</value></data>
+  <data name="System_ViewAndClean" xml:space="preserve"><value>Review and clean…</value></data>
+  <data name="System_TempIcon" xml:space="preserve"><value>T</value></data>
+  <data name="System_TempTitle" xml:space="preserve"><value>System temporary files</value></data>
+  <data name="System_UpdateIcon" xml:space="preserve"><value>U</value></data>
+  <data name="System_UpdateTitle" xml:space="preserve"><value>Update download cache</value></data>
+  <data name="System_Summary" xml:space="preserve"><value>System temporary files and Windows Update download cache</value></data>
+  <data name="System_SeparateNotice" xml:space="preserve"><value>System cleanup is never included in normal Clean selected and always requires separate confirmation.</value></data>
+  <data name="Footer_StatusFormat" xml:space="preserve"><value>.NET 10 · Local whitelist engine</value></data>
+  <data name="Common_NotFound" xml:space="preserve"><value>Not found</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_UnknownError" xml:space="preserve"><value>Unknown error</value></data>
+  <data name="Category_Junk" xml:space="preserve"><value>System leftovers</value></data>
+  <data name="Category_AppCache" xml:space="preserve"><value>Application cache</value></data>
+  <data name="Category_DevelopmentCache" xml:space="preserve"><value>Development cache</value></data>
+  <data name="Category_LargeCache" xml:space="preserve"><value>Large download cache</value></data>
+  <data name="Risk_Safe" xml:space="preserve"><value>Safe</value></data>
+  <data name="Risk_Caution" xml:space="preserve"><value>Caution</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Status_NotScanned" xml:space="preserve"><value>Not scanned</value></data>
+  <data name="Status_DriveTight" xml:space="preserve"><value>Space is low; cleanup is recommended</value></data>
+  <data name="Status_DriveGood" xml:space="preserve"><value>Drive space looks good</value></data>
+  <data name="Status_WaitingAnalysis" xml:space="preserve"><value>Waiting for analysis</value></data>
+  <data name="Status_AdminReview" xml:space="preserve"><value>Review as administrator</value></data>
+  <data name="Status_ReviewAfterAuthorization" xml:space="preserve"><value>Review after approval</value></data>
+  <data name="Status_UpdatePending" xml:space="preserve"><value>A pending restart was detected; the update cache will be skipped</value></data>
+  <data name="Status_PreparingScan" xml:space="preserve"><value>Preparing the scan…</value></data>
+  <data name="Status_ScanningWhitelist" xml:space="preserve"><value>Scanning approved C drive locations</value></data>
+  <data name="Status_CheckingFormat" xml:space="preserve"><value>Checking: {0}</value></data>
+  <data name="Status_ScanProgressFormat" xml:space="preserve"><value>Scan progress {0}/{1}</value></data>
+  <data name="Status_LastScanFormat" xml:space="preserve"><value>Scanned at {0}</value></data>
+  <data name="Status_ScannedFormat" xml:space="preserve"><value>Scanned {0} categories; {1} contain cleanable data</value></data>
+  <data name="Status_ScanFailedFormat" xml:space="preserve"><value>Scan failed: {0}</value></data>
+  <data name="Status_CleaningSelected" xml:space="preserve"><value>Cleaning confirmed items…</value></data>
+  <data name="Status_CleaningDoNotClose" xml:space="preserve"><value>Cleanup is running; do not close the application</value></data>
+  <data name="Result_FreedFormat" xml:space="preserve"><value>Freed {0}</value></data>
+  <data name="Result_CleanSkippedFormat" xml:space="preserve"><value>Cleanup finished; {0} files in use or protected files were safely skipped.</value></data>
+  <data name="Result_CleanComplete" xml:space="preserve"><value>Cleanup finished; all selected items were processed.</value></data>
+  <data name="Status_CleanFailedFormat" xml:space="preserve"><value>Cleanup failed: {0}</value></data>
+  <data name="Status_WaitingElevated" xml:space="preserve"><value>Waiting for the administrator cleanup process…</value></data>
+  <data name="Status_CleaningSystem" xml:space="preserve"><value>Cleaning Windows temporary files</value></data>
+  <data name="Result_SystemFreedFormat" xml:space="preserve"><value>System cleanup freed {0}</value></data>
+  <data name="Result_SystemUpdateSkipped" xml:space="preserve"><value>System temporary files were cleaned; the update cache was safely skipped because a restart is pending.</value></data>
+  <data name="Result_SystemSkippedFormat" xml:space="preserve"><value>System cleanup finished; {0} items in use were skipped.</value></data>
+  <data name="Result_SystemComplete" xml:space="preserve"><value>System temporary files and the update download cache were cleaned.</value></data>
+  <data name="Result_SystemNotRun" xml:space="preserve"><value>System cleanup was not performed</value></data>
+  <data name="Status_RefreshedFormat" xml:space="preserve"><value>Refreshed at {0}</value></data>
+  <data name="Group_JunkTitle" xml:space="preserve"><value>System and application leftovers</value></data>
+  <data name="Group_JunkSubtitle" xml:space="preserve"><value>Temporary files, logs, and diagnostic records</value></data>
+  <data name="Group_JunkIcon" xml:space="preserve"><value>J</value></data>
+  <data name="Group_AppTitle" xml:space="preserve"><value>Application and browser caches</value></data>
+  <data name="Group_AppSubtitle" xml:space="preserve"><value>Web, interface, index, and graphics caches</value></data>
+  <data name="Group_AppIcon" xml:space="preserve"><value>A</value></data>
+  <data name="Group_DevTitle" xml:space="preserve"><value>Development tool caches</value></data>
+  <data name="Group_DevSubtitle" xml:space="preserve"><value>Downloadable package-manager and build-tool content</value></data>
+  <data name="Group_DevIcon" xml:space="preserve"><value>D</value></data>
+  <data name="Group_LargeTitle" xml:space="preserve"><value>Large downloadable caches</value></data>
+  <data name="Group_LargeSubtitle" xml:space="preserve"><value>Models and test runtimes; manual selection only</value></data>
+  <data name="Group_LargeIcon" xml:space="preserve"><value>L</value></data>
+  <data name="Group_SummaryFormat" xml:space="preserve"><value>{0} categories · {1} found ({2}) · {3} selected ({4})</value></data>
+  <data name="Confirm_Title" xml:space="preserve"><value>Confirm cleanup</value></data>
+  <data name="Confirm_Icon" xml:space="preserve"><value>C</value></data>
+  <data name="Confirm_Question" xml:space="preserve"><value>Clean the selected items?</value></data>
+  <data name="Confirm_AboutToProcess" xml:space="preserve"><value>About to process </value></data>
+  <data name="Confirm_ItemsRelease" xml:space="preserve"><value> items and reclaim approximately </value></data>
+  <data name="Confirm_CautionPrefix" xml:space="preserve"><value>This selection includes </value></data>
+  <data name="Confirm_CautionSuffix" xml:space="preserve"><value> caution items that may require downloads or cache rebuilding. Confirm that you understand the impact.</value></data>
+  <data name="Confirm_PermanentNotice" xml:space="preserve"><value>Normal cleanup permanently deletes these cache contents instead of moving them to the Recycle Bin. Files in use and protected files are skipped.</value></data>
+  <data name="Confirm_Action" xml:space="preserve"><value>Confirm cleanup</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>Cleanup item details</value></data>
+  <data name="Details_WhatIsThis" xml:space="preserve"><value>What is this?</value></data>
+  <data name="Details_Impact" xml:space="preserve"><value>Impact after cleanup</value></data>
+  <data name="Details_Paths" xml:space="preserve"><value>Actual cleanup locations</value></data>
+  <data name="Details_OpenPath" xml:space="preserve"><value>Open in File Explorer</value></data>
+  <data name="Details_PathNotice" xml:space="preserve"><value>Only the contents of these directories are deleted. The directories remain, and symbolic links, junctions, and files in use are skipped.</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Got it</value></data>
+  <data name="SystemDialog_Title" xml:space="preserve"><value>System file cleanup</value></data>
+  <data name="SystemDialog_Icon" xml:space="preserve"><value>W</value></data>
+  <data name="SystemDialog_Subtitle" xml:space="preserve"><value>Windows will request administrator approval once</value></data>
+  <data name="SystemDialog_TempDescription" xml:space="preserve"><value>Cleanable content under C:\Windows\Temp</value></data>
+  <data name="SystemDialog_UpdatePath" xml:space="preserve"><value>Downloaded update packages under C:\Windows\SoftwareDistribution\Download</value></data>
+  <data name="SystemDialog_UpdatePending" xml:space="preserve"><value>A pending restart was detected; this directory will be skipped.</value></data>
+  <data name="SystemDialog_SafetyNotice" xml:space="preserve"><value>Safety boundary: only the contents of the two exact directories above are deleted. The directories remain, and the update cache is skipped automatically when a restart is pending.</value></data>
+  <data name="SystemDialog_Continue" xml:space="preserve"><value>Continue and approve</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>How to use</value></data>
+  <data name="Help_Text" xml:space="preserve"><value>The application lists every supported category. Safe items can be selected together; items that require downloads or index rebuilding remain manual choices. Select an item to review its paths and impact.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>Whitelist safety</value></data>
+  <data name="Safety_Text" xml:space="preserve"><value>Safety boundaries:\n\n1. The UI submits rule IDs; the backend resolves all paths again.\n2. Only approved directories on the C drive are accepted.\n3. Symbolic links, directory junctions, and files in use are skipped.\n4. Normal cleanup preserves each whitelist root directory.\n5. Safe selection contains low-impact items only.\n6. Downloads, dependency stores, and indexes require manual selection.\n7. System cleanup handles only Windows Temp and the update download cache.</value></data>
+  <data name="Scan_Completed" xml:space="preserve"><value>Scan complete</value></data>
+  <data name="Error_RuleRejected" xml:space="preserve"><value>The item is not in the backend whitelist and was rejected.</value></data>
+  <data name="Error_ScanChanged" xml:space="preserve"><value>The scan result changed, so some paths were not cleaned for safety.</value></data>
+  <data name="Error_ExecutableMissing" xml:space="preserve"><value>The current application could not be located, so administrator cleanup cannot start.</value></data>
+  <data name="Error_UacCancelled" xml:space="preserve"><value>Administrator approval was cancelled; no system cleanup was performed.</value></data>
+  <data name="Error_ElevatedStartFailed" xml:space="preserve"><value>The administrator cleanup process could not be started.</value></data>
+  <data name="Error_ElevatedNoResultFormat" xml:space="preserve"><value>The administrator cleanup process returned no result (exit code {0}).</value></data>
+  <data name="Error_ResultReadFailed" xml:space="preserve"><value>The system cleanup result could not be read.</value></data>
+  <data name="Error_SystemCleanupFailedFormat" xml:space="preserve"><value>System cleanup failed: {0}</value></data>
+  <data name="Error_SystemTempValidation" xml:space="preserve"><value>System Temp validation failed, so cleanup was rejected.</value></data>
+  <data name="Error_UpdateValidation" xml:space="preserve"><value>Windows Update cache validation failed, so cleanup was rejected.</value></data>
+</root>

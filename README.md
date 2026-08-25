@@ -1,5 +1,7 @@
 # C Drive Safe Cleaner
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 A native Windows C drive cleaner built with **.NET 10** and **WPF**. It uses an explainable path whitelist instead of broad filename guesses, shows every supported category before cleaning, and keeps higher-impact caches opt-in.
 
 The application runs entirely on the local computer. It does not upload scan results, file paths, or usage data.
@@ -8,17 +10,17 @@ The application runs entirely on the local computer. It does not upload scan res
 
 ### Scan overview and safe selection
 
-![Scan overview showing safe selection and granular browser cache items](docs/images/overview.png)
+![Scan overview showing safe selection and granular browser cache items](docs/images/en/overview.png)
 
 ### Granular development-cache controls
 
-![Development cache section with separate NuGet, Gradle, Maven, and Go choices](docs/images/development-caches.png)
+![Development cache section with separate NuGet, Gradle, Maven, and Go choices](docs/images/en/development-caches.png)
 
 ### Isolated Windows system cleanup
 
-![Separate confirmation window for Windows Temp and Windows Update download cache cleanup](docs/images/system-cleanup.png)
+![Separate confirmation window for Windows Temp and Windows Update download cache cleanup](docs/images/en/system-cleanup.png)
 
-The measured sizes in these screenshots come from one test computer and will vary by system. The interface is currently available in Simplified Chinese.
+The measured sizes in these screenshots come from one test computer and will vary by system. The application supports English and Simplified Chinese, follows the Windows display language by default, and can be switched from the language menu in the title bar.
 
 ## Highlights
 
@@ -92,13 +94,14 @@ These items are never included in safe selection because they can be large and m
 ## Download and Run
 
 1. Open the [latest release](https://github.com/xiongzhenglong/disk-butler-cleaner/releases/latest).
-2. Download `C-Drive-Safe-Cleaner-v1.0.0-win-x64.zip`.
+2. Download the Windows x64 ZIP archive.
 3. Extract the ZIP file to a normal writable folder.
 4. Run `DiskButler.Cleaner.exe`.
-5. Wait for the local scan to complete.
-6. Use **Safe selection**, or manually select individual categories.
-7. Click an item to review its paths and impact.
-8. Click **Clean selected**, review the confirmation dialog, and confirm only when satisfied.
+5. If needed, use the language menu in the upper-right corner. The app restarts after a language change.
+6. Wait for the local scan to complete.
+7. Use **Safe selection**, or manually select individual categories.
+8. Click an item to review its paths and impact.
+9. Click **Clean selected**, review the confirmation dialog, and confirm only when satisfied.
 
 The portable package targets **Windows 10/11 x64** and includes the required .NET desktop runtime.
 
@@ -145,6 +148,8 @@ dotnet publish DiskButler.Cleaner.csproj `
 - `Services/CleanupService.cs` — scanning, safe defaults, validation, and normal cleanup.
 - `Services/SafeFileSystem.cs` — reparse-point protection, size measurement, and tolerant deletion.
 - `Services/SystemCleanupService.cs` — UAC worker, system cleanup, and Windows Update protection.
+- `Services/LocalizationService.cs` — language selection, persisted preference, and localized resources.
+- `Resources/Strings*.resx` — English and Simplified Chinese interface strings.
 - `ViewModels/MainViewModel.cs` — application state and commands.
 - `ViewModels/CleanupGroupViewModel.cs` — grouped selection and summary state.
 - `MainWindow.xaml` — the main WPF interface.

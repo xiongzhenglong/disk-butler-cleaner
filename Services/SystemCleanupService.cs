@@ -29,7 +29,7 @@ public sealed class SystemCleanupService
             var executable = Environment.ProcessPath;
             if (string.IsNullOrWhiteSpace(executable) || !File.Exists(executable))
             {
-                return Failed("无法定位当前程序，不能启动管理员清理进程。");
+                return Failed(LocalizationService.Get("Error_ExecutableMissing"));
             }
 
             var startInfo = new ProcessStartInfo
@@ -49,22 +49,22 @@ public sealed class SystemCleanupService
             }
             catch (Win32Exception exception) when (exception.NativeErrorCode == UacCancelledError)
             {
-                return Failed("已取消系统授权，没有执行任何系统级清理。");
+                return Failed(LocalizationService.Get("Error_UacCancelled"));
             }
 
             if (process is null)
             {
-                return Failed("管理员清理进程未能启动。");
+                return Failed(LocalizationService.Get("Error_ElevatedStartFailed"));
             }
 
             await process.WaitForExitAsync(cancellationToken);
             if (!File.Exists(resultPath))
             {
-                return Failed($"管理员清理进程没有返回结果（退出码 {process.ExitCode}）。");
+                return Failed(LocalizationService.Format("Error_ElevatedNoResultFormat", process.ExitCode));
             }
 
             var json = await File.ReadAllTextAsync(resultPath, cancellationToken);
-            return JsonSerializer.Deserialize<SystemCleanupReport>(json) ?? Failed("无法读取系统清理结果。");
+            return JsonSerializer.Deserialize<SystemCleanupReport>(json) ?? Failed(LocalizationService.Get("Error_ResultReadFailed"));
         }
         catch (OperationCanceledException)
         {
@@ -72,7 +72,7 @@ public sealed class SystemCleanupService
         }
         catch (Exception exception)
         {
-            return Failed($"系统清理失败：{exception.Message}");
+            return Failed(LocalizationService.Format("Error_SystemCleanupFailedFormat", exception.Message));
         }
         finally
         {
@@ -98,7 +98,7 @@ public sealed class SystemCleanupService
         {
             if (!IsExactSystemTarget(systemTemp, "Temp"))
             {
-                return Failed("系统临时目录校验失败，已拒绝清理。");
+                return Failed(LocalizationService.Get("Error_SystemTempValidation"));
             }
 
             skipped += SafeFileSystem.DeleteDirectoryContents(systemTemp);
@@ -107,7 +107,7 @@ public sealed class SystemCleanupService
             {
                 if (!IsExactSystemTarget(updateCache, Path.Combine("SoftwareDistribution", "Download")))
                 {
-                    return Failed("Windows 更新缓存目录校验失败，已拒绝清理。");
+                    return Failed(LocalizationService.Get("Error_UpdateValidation"));
                 }
 
                 await RunScAsync("stop", "wuauserv");
